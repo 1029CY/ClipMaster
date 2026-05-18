@@ -59,7 +59,7 @@ namespace ClipMaster
             _hotkey.HotkeyPressed += OnHotkeyPressed;
             try
             {
-                _hotkey.Register(NativeMethods.MOD_CONTROL, 0xC0);
+                _hotkey.Register(NativeMethods.MOD_ALT, 0x43); // Alt+C
             }
             catch (Exception ex)
             {

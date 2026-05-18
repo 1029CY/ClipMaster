@@ -302,7 +302,7 @@
                                VerticalAlignment="Center"
                                Foreground="{StaticResource TextMuted}"
                                FontSize="11">
-                        <Run Text="Ctrl+`"/> <Run Text=" toggle "/> <Run Text="Esc"/> <Run Text=" close"/>
+                        <Run Text="Alt+C"/> <Run Text=" toggle "/> <Run Text="Esc"/> <Run Text=" close"/>
                     </TextBlock>
                 </Grid>
             </Border>
