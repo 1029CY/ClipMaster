@@ -48,17 +48,17 @@
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,4">
                             <TextBlock Text="{loc:Loc SettingsTheme}" VerticalAlignment="Center" Width="80"/>
-                            <ComboBox SelectedValue="{Binding Theme}" SelectedValuePath="Content" Width="120">
-                                <ComboBoxItem Content="{loc:Loc SettingsThemeSystem}"/>
-                                <ComboBoxItem Content="{loc:Loc SettingsThemeLight}"/>
-                                <ComboBoxItem Content="{loc:Loc SettingsThemeDark}"/>
+                            <ComboBox SelectedValue="{Binding Theme}" SelectedValuePath="Tag" Width="120">
+                                <ComboBoxItem Tag="System" Content="{loc:Loc SettingsThemeSystem}"/>
+                                <ComboBoxItem Tag="Light" Content="{loc:Loc SettingsThemeLight}"/>
+                                <ComboBoxItem Tag="Dark"  Content="{loc:Loc SettingsThemeDark}"/>
                             </ComboBox>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,8">
                             <TextBlock Text="{loc:Loc SettingsLanguage}" VerticalAlignment="Center" Width="80"/>
-                            <ComboBox SelectedValue="{Binding Language}" SelectedValuePath="Content" Width="120">
-                                <ComboBoxItem Content="中文"/>
-                                <ComboBoxItem Content="English"/>
+                            <ComboBox SelectedValue="{Binding Language}" SelectedValuePath="Tag" Width="120">
+                                <ComboBoxItem Tag="zh-CN" Content="中文"/>
+                                <ComboBoxItem Tag="en-US" Content="English"/>
                             </ComboBox>
                         </StackPanel>
                     </StackPanel>

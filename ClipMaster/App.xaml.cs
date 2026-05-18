@@ -40,7 +40,7 @@ namespace ClipMaster
                 {
                     var json = System.IO.File.ReadAllText(settingsPath);
                     var settings = Newtonsoft.Json.JsonConvert.DeserializeObject<AppSettings>(json);
-                    if (settings?.Language == "English")
+                    if (settings?.Language == "en-US")
                         LocalizationService.Instance.CurrentLanguage = "en-US";
                 }
             }

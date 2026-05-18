@@ -72,7 +72,7 @@ namespace ClipMaster.ViewModels
                 File.WriteAllText(_settingsPath, json);
 
                 // Apply language change immediately
-                Services.LocalizationService.Instance.CurrentLanguage = _settings.Language == "中文" ? "zh-CN" : "en-US";
+                Services.LocalizationService.Instance.CurrentLanguage = _settings.Language;
 
                 var loc = Services.LocalizationService.Instance;
                 System.Windows.MessageBox.Show(loc["SettingsSaved"], loc["AppTitle"],
