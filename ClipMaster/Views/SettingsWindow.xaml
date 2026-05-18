@@ -1,8 +1,9 @@
 <Window x:Class="ClipMaster.Views.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ClipMaster Settings"
-        Width="400" Height="500"
+        xmlns:loc="clr-namespace:ClipMaster.Services"
+        Title="{loc:Loc SettingsTitle}"
+        Width="420" Height="540"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen"
         Background="#F0F0F0">
@@ -15,42 +16,49 @@
 
         <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
             <StackPanel>
-                <GroupBox Header="General" Margin="0,0,0,12">
+                <GroupBox Header="{loc:Loc SettingsGeneral}" Margin="0,0,0,12">
                     <StackPanel>
-                        <CheckBox IsChecked="{Binding AutoStart}" Content="Start with Windows" Margin="0,4"/>
-                        <CheckBox IsChecked="{Binding EnableDedup}" Content="Deduplicate consecutive identical copies" Margin="0,4"/>
-                        <CheckBox IsChecked="{Binding DoubleClickPaste}" Content="Double-click to auto-paste" Margin="0,4"/>
+                        <CheckBox IsChecked="{Binding AutoStart}" Content="{loc:Loc SettingsAutoStart}" Margin="0,4"/>
+                        <CheckBox IsChecked="{Binding EnableDedup}" Content="{loc:Loc SettingsDedup}" Margin="0,4"/>
+                        <CheckBox IsChecked="{Binding DoubleClickPaste}" Content="{loc:Loc SettingsDoubleClickPaste}" Margin="0,4"/>
                     </StackPanel>
                 </GroupBox>
 
-                <GroupBox Header="History" Margin="0,0,0,12">
+                <GroupBox Header="{loc:Loc SettingsHistory}" Margin="0,0,0,12">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,4">
-                            <TextBlock Text="Max items:" VerticalAlignment="Center" Width="80"/>
+                            <TextBlock Text="{loc:Loc SettingsMaxItems}" VerticalAlignment="Center" Width="120"/>
                             <TextBox Text="{Binding MaxItems}" Width="80"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,4">
-                            <TextBlock Text="Keep for (days):" VerticalAlignment="Center" Width="80"/>
+                            <TextBlock Text="{loc:Loc SettingsKeepDays}" VerticalAlignment="Center" Width="120"/>
                             <TextBox Text="{Binding MaxDays}" Width="80"/>
                         </StackPanel>
                     </StackPanel>
                 </GroupBox>
 
-                <GroupBox Header="Content Types" Margin="0,0,0,12">
+                <GroupBox Header="{loc:Loc SettingsContentTypes}" Margin="0,0,0,12">
                     <StackPanel>
-                        <CheckBox IsChecked="{Binding RecordText}" Content="Record text" Margin="0,4"/>
-                        <CheckBox IsChecked="{Binding RecordImage}" Content="Record images" Margin="0,4"/>
+                        <CheckBox IsChecked="{Binding RecordText}" Content="{loc:Loc SettingsRecordText}" Margin="0,4"/>
+                        <CheckBox IsChecked="{Binding RecordImage}" Content="{loc:Loc SettingsRecordImage}" Margin="0,4"/>
                     </StackPanel>
                 </GroupBox>
 
-                <GroupBox Header="Appearance" Margin="0,0,0,12">
+                <GroupBox Header="{loc:Loc SettingsAppearance}" Margin="0,0,0,12">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,4">
-                            <TextBlock Text="Theme:" VerticalAlignment="Center" Width="80"/>
+                            <TextBlock Text="{loc:Loc SettingsTheme}" VerticalAlignment="Center" Width="80"/>
                             <ComboBox SelectedValue="{Binding Theme}" SelectedValuePath="Content" Width="120">
-                                <ComboBoxItem Content="System"/>
-                                <ComboBoxItem Content="Light"/>
-                                <ComboBoxItem Content="Dark"/>
+                                <ComboBoxItem Content="{loc:Loc SettingsThemeSystem}"/>
+                                <ComboBoxItem Content="{loc:Loc SettingsThemeLight}"/>
+                                <ComboBoxItem Content="{loc:Loc SettingsThemeDark}"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,8">
+                            <TextBlock Text="{loc:Loc SettingsLanguage}" VerticalAlignment="Center" Width="80"/>
+                            <ComboBox SelectedValue="{Binding Language}" SelectedValuePath="Content" Width="120">
+                                <ComboBoxItem Content="中文"/>
+                                <ComboBoxItem Content="English"/>
                             </ComboBox>
                         </StackPanel>
                     </StackPanel>
@@ -59,7 +67,7 @@
         </ScrollViewer>
 
         <Button Grid.Row="1"
-                Content="Save"
+                Content="{loc:Loc SettingsSave}"
                 Command="{Binding SaveCommand}"
                 Background="#0078D4"
                 Foreground="White"

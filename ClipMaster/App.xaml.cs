@@ -30,9 +30,27 @@ namespace ClipMaster
         {
             base.OnStartup(e);
 
+            // Load language setting
+            var settingsPath = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "ClipMaster", "settings.json");
+            try
+            {
+                if (System.IO.File.Exists(settingsPath))
+                {
+                    var json = System.IO.File.ReadAllText(settingsPath);
+                    var settings = Newtonsoft.Json.JsonConvert.DeserializeObject<AppSettings>(json);
+                    if (settings?.Language == "English")
+                        LocalizationService.Instance.CurrentLanguage = "en-US";
+                }
+            }
+            catch { /* default zh-CN */ }
+
+            var loc = LocalizationService.Instance;
+
             if (!SingleInstance.TryStart())
             {
-                MessageBox.Show("ClipMaster is already running.", "ClipMaster",
+                MessageBox.Show(loc["AlreadyRunning"], loc["AppTitle"],
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 Shutdown();
                 return;
@@ -207,7 +225,8 @@ namespace ClipMaster
 
         private void OnClearHistory()
         {
-            var result = MessageBox.Show("Clear all clipboard history?", "ClipMaster",
+            var loc2 = LocalizationService.Instance;
+var result = MessageBox.Show(loc2["ClearHistoryConfirm"], loc2["ClearHistoryTitle"],
                 MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (result == MessageBoxResult.Yes)
             {

@@ -32,6 +32,7 @@ namespace ClipMaster.ViewModels
         public bool EnableDedup { get => _settings.EnableDedup; set { _settings.EnableDedup = value; OnPropertyChanged(); } }
         public bool DoubleClickPaste { get => _settings.DoubleClickPaste; set { _settings.DoubleClickPaste = value; OnPropertyChanged(); } }
         public string Theme { get => _settings.Theme; set { _settings.Theme = value; OnPropertyChanged(); } }
+        public string Language { get => _settings.Language; set { _settings.Language = value; OnPropertyChanged(); } }
 
         public ICommand SaveCommand { get; }
 
@@ -69,7 +70,12 @@ namespace ClipMaster.ViewModels
 
                 string json = JsonConvert.SerializeObject(_settings, Formatting.Indented);
                 File.WriteAllText(_settingsPath, json);
-                System.Windows.MessageBox.Show("Settings saved.", "ClipMaster",
+
+                // Apply language change immediately
+                Services.LocalizationService.Instance.CurrentLanguage = _settings.Language == "中文" ? "zh-CN" : "en-US";
+
+                var loc = Services.LocalizationService.Instance;
+                System.Windows.MessageBox.Show(loc["SettingsSaved"], loc["AppTitle"],
                     System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
             }
             catch (Exception ex)

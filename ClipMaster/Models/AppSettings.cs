@@ -12,5 +12,6 @@ namespace ClipMaster.Models
         public string HotkeyModifiers { get; set; } = "Control";
         public string HotkeyKey { get; set; } = "Oem3";
         public string Theme { get; set; } = "System";
+    public string Language { get; set; } = "zh-CN";
     }
 }
