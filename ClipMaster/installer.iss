@@ -1,6 +1,6 @@
 [Setup]
 AppName=ClipMaster
-AppVersion=1.0.0
+AppVersion=1.0.2
 AppPublisher=ClipMaster
 DefaultDirName={pf}\ClipMaster
 DefaultGroupName=ClipMaster
