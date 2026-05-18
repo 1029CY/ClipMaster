@@ -5,119 +5,307 @@
         WindowStyle="None"
         AllowsTransparency="True"
         ResizeMode="NoResize"
-        Width="340" Height="420"
+        Width="360" Height="480"
         Topmost="True"
         ShowInTaskbar="False"
-        Background="#2D2D2D"
+        Background="Transparent"
         Deactivated="Window_Deactivated"
         Loaded="Window_Loaded"
-        PreviewKeyDown="Window_PreviewKeyDown">
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Opacity="0">
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <SolidColorBrush x:Key="BgPrimary" Color="#FF1E1E2E"/>
+        <SolidColorBrush x:Key="BgSecondary" Color="#FF2A2A3E"/>
+        <SolidColorBrush x:Key="BgHover" Color="#FF34344A"/>
+        <SolidColorBrush x:Key="Accent" Color="#FF7C8CE0"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#FFE8E8F0"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#FF8888A0"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#FF5C5C74"/>
+        <SolidColorBrush x:Key="Border" Color="#FF3A3A52"/>
+        <SolidColorBrush x:Key="Danger" Color="#FFE06070"/>
+        <DropShadowEffect x:Key="WindowShadow"
+                          Color="#000000" BlurRadius="24" ShadowDepth="0" Opacity="0.6"/>
+
+        <Style x:Key="FilterChipStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BgSecondary}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Border}"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource BgHover}"/>
+                    <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
 
-    <Border CornerRadius="8" Background="#2D2D2D" BorderBrush="#3D3D3D" BorderThickness="1">
-        <Grid Margin="8">
+    <!-- Main window with shadow -->
+    <Border CornerRadius="12" Background="{StaticResource BgPrimary}"
+            BorderBrush="{StaticResource Border}" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="32" ShadowDepth="4" Opacity="0.5"/>
+        </Border.Effect>
+
+        <Grid>
             <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <Grid Grid.Row="0" Margin="0,4">
-                <TextBox x:Name="SearchBox"
-                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                         Background="#3D3D3D"
-                         Foreground="White"
-                         BorderThickness="0"
-                         Padding="8,6"
-                         FontSize="14"
-                         CaretBrush="White"/>
-                <TextBlock IsHitTestVisible="False"
-                           Text="Search..."
-                           VerticalAlignment="Center"
-                           Margin="10,0,0,0"
-                           Foreground="#666666"
-                           FontSize="14"/>
-                <Button Content="✕"
-                        Background="Transparent"
-                        Foreground="#AAAAAA"
-                        BorderThickness="0"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Center"
-                        Margin="0,0,4,0"
-                        Command="{Binding ClearSearchCommand}"
-                        Cursor="Hand"/>
+            <!-- Title bar -->
+            <Grid Grid.Row="0" Margin="16,14,16,6">
+                <TextBlock Text="ClipMaster"
+                           Foreground="{StaticResource TextPrimary}"
+                           FontSize="15" FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="&#x1F4CC;" ToolTip="Favorites"
+                            Background="Transparent" Foreground="{StaticResource TextMuted}"
+                            BorderThickness="0" Cursor="Hand" FontSize="13"
+                            Width="30" Height="30"
+                            Click="FavoritesButton_Click"/>
+                    <Button Content="&#x2699;" ToolTip="Settings"
+                            Background="Transparent" Foreground="{StaticResource TextMuted}"
+                            BorderThickness="0" Cursor="Hand" FontSize="14"
+                            Width="30" Height="30"
+                            Click="SettingsButton_Click"/>
+                </StackPanel>
             </Grid>
 
-            <ListBox Grid.Row="1"
+            <!-- Search bar -->
+            <Border Grid.Row="1" Margin="16,4,16,8"
+                    Background="{StaticResource BgSecondary}"
+                    CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{StaticResource Border}">
+                <Grid>
+                    <TextBlock Text="&#x1F50D;"
+                               FontSize="13"
+                               VerticalAlignment="Center"
+                               Margin="12,0,0,0"
+                               Foreground="{StaticResource TextMuted}"
+                               IsHitTestVisible="False"/>
+                    <TextBox x:Name="SearchBox"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             Background="Transparent"
+                             Foreground="{StaticResource TextPrimary}"
+                             BorderThickness="0"
+                             Padding="34,10,30,10"
+                             FontSize="13"
+                             CaretBrush="{StaticResource Accent}"
+                             VerticalContentAlignment="Center"/>
+                    <TextBlock IsHitTestVisible="False"
+                               Text="Search clipboard history..."
+                               VerticalAlignment="Center"
+                               Margin="36,0,0,0"
+                               Foreground="{StaticResource TextMuted}"
+                               FontSize="13"/>
+                    <Button Content="&#x2715;"
+                            Background="Transparent"
+                            Foreground="{StaticResource TextMuted}"
+                            BorderThickness="0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Margin="0,0,6,0"
+                            Width="26" Height="26"
+                            FontSize="11"
+                            Command="{Binding ClearSearchCommand}"
+                            Cursor="Hand"/>
+                </Grid>
+            </Border>
+
+            <!-- Type filters -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="16,4,0,6">
+                <Button Content="All" Command="{Binding FilterAllCommand}"
+                        Style="{StaticResource FilterChipStyle}"/>
+                <Button Content="Text" Command="{Binding FilterTextCommand}"
+                        Style="{StaticResource FilterChipStyle}"/>
+                <Button Content="Image" Command="{Binding FilterImageCommand}"
+                        Style="{StaticResource FilterChipStyle}"/>
+                <Button Content="Fav" Command="{Binding FilterFavCommand}"
+                        Style="{StaticResource FilterChipStyle}"/>
+            </StackPanel>
+
+            <!-- Item list -->
+            <ListBox Grid.Row="3"
                      x:Name="ItemsList"
                      ItemsSource="{Binding FilteredItems}"
                      SelectedItem="{Binding SelectedItem}"
                      Background="Transparent"
-                     Foreground="White"
+                     Foreground="{StaticResource TextPrimary}"
                      BorderThickness="0"
+                     Margin="8,4,8,0"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                     VirtualizingPanel.ScrollUnit="Pixel"
                      MouseLeftButtonUp="ItemsList_MouseLeftButtonUp">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Padding" Value="8,3"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="Bd"
+                                            Background="{TemplateBinding Background}"
+                                            CornerRadius="6"
+                                            Padding="{TemplateBinding Padding}"
+                                            Margin="0,1">
+                                        <ContentPresenter HorizontalAlignment="Stretch"
+                                                        VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Bd" Property="Background"
+                                                    Value="{StaticResource BgHover}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="Bd" Property="Background"
+                                                    Value="#FF3A3A5C"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
                 <ListBox.ItemTemplate>
                     <DataTemplate DataType="{x:Type m:ClipboardItem}">
-                        <Grid Margin="0,2" Background="Transparent">
+                        <Grid Background="Transparent" Height="52">
                             <Grid.ContextMenu>
                                 <ContextMenu>
-                                    <MenuItem Header="Copy to Clipboard" Click="MenuItem_Copy"/>
-                                    <MenuItem Header="Delete" Click="MenuItem_Delete"/>
+                                    <MenuItem Header="&#x1F4CB; Copy to Clipboard" Click="MenuItem_Copy"/>
+                                    <MenuItem Header="&#x2B50; Toggle Favorite" Click="MenuItem_ToggleFavorite"/>
                                     <Separator/>
-                                    <MenuItem Header="Toggle Favorite" Click="MenuItem_ToggleFavorite"/>
+                                    <MenuItem Header="&#x1F5D1; Delete" Click="MenuItem_Delete"/>
                                 </ContextMenu>
                             </Grid.ContextMenu>
 
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="38"/>
                                 <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
-                            <TextBlock Grid.Column="0" FontSize="14" VerticalAlignment="Center" Margin="4,0">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Text" Value="📝"/>
+                            <!-- Type icon badge -->
+                            <Border Grid.Column="0"
+                                    Width="30" Height="30"
+                                    CornerRadius="6"
+                                    VerticalAlignment="Center">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#FF3D4F7A"/>
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding ContentType}" Value="2">
-                                                <Setter Property="Text" Value="🖼️"/>
+                                                <Setter Property="Background" Value="#FF6B3D6B"/>
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
+                                </Border.Style>
+                                <TextBlock Text="T"
+                                           FontSize="13" FontWeight="Bold"
+                                           Foreground="#FFB8C4FF"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ContentType}" Value="2">
+                                                    <Setter Property="Text" Value="IMG"/>
+                                                    <Setter Property="FontSize" Value="8"/>
+                                                    <Setter Property="Foreground" Value="#FFD4A0D4"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Border>
 
-                            <StackPanel Grid.Column="1" Margin="8,0">
+                            <!-- Content -->
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding ContentText, TargetNullValue='[Image]'}"
-                                           Foreground="#DDDDDD"
-                                           FontSize="13"
+                                           Foreground="{StaticResource TextPrimary}"
+                                           FontSize="12.5"
                                            TextTrimming="CharacterEllipsis"
-                                           MaxWidth="200"/>
+                                           MaxWidth="210"
+                                           LineHeight="18"/>
                                 <TextBlock Text="{Binding CreatedAt, StringFormat='{}{0:HH:mm}'}"
-                                           Foreground="#888888"
-                                           FontSize="11"/>
+                                           Foreground="{StaticResource TextSecondary}"
+                                           FontSize="11"
+                                           Margin="0,2,0,0"/>
                             </StackPanel>
 
-                            <TextBlock Grid.Column="2" Text="⭐" FontSize="12"
-                                       VerticalAlignment="Center" Margin="4,0"
-                                       Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVis}}"/>
+                            <!-- Favorite indicator -->
+                            <Border Grid.Column="2"
+                                    Width="24" Height="24"
+                                    CornerRadius="12"
+                                    Background="Transparent"
+                                    VerticalAlignment="Center"
+                                    Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVis}}"
+                                    Margin="0,0,4,0">
+                                <TextBlock Text="&#x2B50;"
+                                           FontSize="11"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+
+                            <!-- Hotkey hint -->
+                            <TextBlock Grid.Column="3"
+                                       Text="↵"
+                                       Foreground="{StaticResource TextMuted}"
+                                       FontSize="13"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,2,0"
+                                       ToolTip="Click to copy"/>
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
 
-            <TextBlock Grid.Row="2"
-                       Foreground="#666666"
-                       FontSize="11"
-                       HorizontalAlignment="Center"
-                       Margin="0,4,0,0">
-                <Run Text="{Binding FilteredItems.Count, Mode=OneWay}"/>
-                <Run Text=" items"/>
-            </TextBlock>
+            <!-- Footer -->
+            <Border Grid.Row="4" Margin="16,8,16,12"
+                    Background="Transparent">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding FilteredItems.Count, Mode=OneWay}"
+                                   Foreground="{StaticResource TextSecondary}"
+                                   FontSize="11" FontWeight="SemiBold"/>
+                        <TextBlock Text=" items"
+                                   Foreground="{StaticResource TextMuted}"
+                                   FontSize="11" Margin="4,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Foreground="{StaticResource TextMuted}"
+                               FontSize="11">
+                        <Run Text="Ctrl+`"/> <Run Text=" toggle "/> <Run Text="Esc"/> <Run Text=" close"/>
+                    </TextBlock>
+                </Grid>
+            </Border>
         </Grid>
     </Border>
 </Window>

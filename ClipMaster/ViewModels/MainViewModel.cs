@@ -35,6 +35,10 @@ namespace ClipMaster.ViewModels
             ToggleFavoriteCommand = new RelayCommand(p => OnToggleFavorite(p as ClipboardItem));
             CopyCommand = new RelayCommand(p => OnCopy(p as ClipboardItem));
             ClearSearchCommand = new RelayCommand(_ => { SearchText = string.Empty; ApplyFilters(); });
+            FilterAllCommand = new RelayCommand(_ => { FilterType = null; ShowFavoritesOnly = false; });
+            FilterTextCommand = new RelayCommand(_ => { FilterType = ContentType.Text; ShowFavoritesOnly = false; });
+            FilterImageCommand = new RelayCommand(_ => { FilterType = ContentType.Image; ShowFavoritesOnly = false; });
+            FilterFavCommand = new RelayCommand(_ => { FilterType = null; ShowFavoritesOnly = true; });
         }
 
         public ObservableCollection<ClipboardItem> FilteredItems { get; }
@@ -69,6 +73,10 @@ namespace ClipMaster.ViewModels
         public ICommand ToggleFavoriteCommand { get; }
         public ICommand CopyCommand { get; }
         public ICommand ClearSearchCommand { get; }
+        public ICommand FilterAllCommand { get; }
+        public ICommand FilterTextCommand { get; }
+        public ICommand FilterImageCommand { get; }
+        public ICommand FilterFavCommand { get; }
 
         public void Refresh()
         {

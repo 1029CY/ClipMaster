@@ -1,0 +1,7 @@
+{
+  "tag_name": "v1.0.0",
+  "name": "ClipMaster v1.0.0 - MVP",
+  "body": "## ClipMaster v1.0.0 MVP\n\n### Features\n- Clipboard text/image monitoring & history\n- Ctrl+` popup window with search, filter, click-to-paste\n- Favorites, delete, auto-cleanup\n- System tray icon, settings window\n- Windows 7/8/10/11 compatible\n\n### Download\n- **ClipMaster.zip** - Portable, unzip and run\n- Requires .NET Framework 4.8\n\n### Build\n```\ndotnet build ClipMaster.sln -c Release\ndotnet test ClipMaster.Tests/ClipMaster.Tests.csproj\n```\n\n17/17 tests passing",
+  "draft": false,
+  "prerelease": false
+}
