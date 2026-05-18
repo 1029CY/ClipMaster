@@ -14,8 +14,9 @@ DisableProgramGroupPage=no
 
 [Files]
 Source: "bin\Release\net48\ClipMaster.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "bin\Release\net48\SQLite.Interop.dll"; DestDir: "{app}"; Flags: ignoreversion
-Source: "bin\Release\net48\*.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "bin\Release\net48\ClipMaster.exe.config"; DestDir: "{app}"; Flags: ignoreversion
+Source: "bin\Release\net48\x64\SQLite.Interop.dll"; DestDir: "{app}\x64"; Flags: ignoreversion
+Source: "bin\Release\net48\x86\SQLite.Interop.dll"; DestDir: "{app}\x86"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\ClipMaster"; Filename: "{app}\ClipMaster.exe"
